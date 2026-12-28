@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>F1Graphic</title>
+<meta name="claude:search" content="Sito di F1Graphic, canale indipendente che spiega la Formula 1 con brevi video in grafica 3D. Si guardano i video, si risponde a un quiz di strategia A, B o C e si prova un cursore sulla potenza dell'Overtake Mode. Pista notturna, rosso acceso, lettere inclinate. Home page di un canale social, landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,700&display=swap">
+<style>
+:root,:root[data-theme]{color-scheme:dark;--bg:#0c0c13;--ink:#fff;--soft:#c3c8d6;--red:#e10600;--ice:#eef1f8;--blu:#3d6bf0;--yel:#ffd21a;--grn:#3dff8b}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Titillium Web","Segoe UI",sans-serif;overflow-x:hidden}main{overflow-x:hidden}
+h1,h2,h3,b.k{font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
+h1,h2{transform:skewX(-10deg);transform-origin:0 100%}
+h1{font-size:38px;font-size:clamp(38px,5.6vw,52px)}h2{font-size:32px;font-size:clamp(32px,4.4vw,46px)}h3{font-size:22px}
+p{margin:0;max-width:62ch}a{color:inherit}img{max-width:100%;display:block}
+button,.btn{font:900 18px/1 "Titillium Web",sans-serif;color:#fff;background:var(--red);border:0;min-height:48px;padding:14px 26px;cursor:pointer;transform:skewX(-10deg);text-decoration:none;display:inline-flex;align-items:center}
+button:hover,.btn:hover{background:#ff2320}button:focus,a:focus,input:focus{outline:3px solid #ffd21a;outline-offset:3px}button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:focus-visible){outline:none}
+.in{max-width:1240px;margin:0 auto}.band{padding:48px max(5vw,16px);padding:clamp(48px,7vw,88px) max(5vw,16px)}
+header{position:sticky;top:0;z-index:5;background:#0c0c13;padding:0 max(5vw,16px)}
+header .in{display:flex;align-items:center;justify-content:space-between;min-height:60px}
+header img{height:42px;width:auto;margin-left:-8px}nav{display:flex}nav a{margin-left:20px;font-weight:700;text-decoration:none;padding:12px 0}nav a:hover{color:var(--yel)}
+.hero{position:relative;min-height:600px;min-height:min(78vh,740px);display:flex;align-items:center;background:#0c0c13 url(img/hero.jpg) 60% 62%/cover}
+.hero::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,#0c0c13 0,#0c0c13f2 30%,#0c0c1300 64%)}
+.hero .in{position:relative;width:100%;display:grid;gap:22px;justify-items:start}.hero h1,.hero p{max-width:11.5em}.hero p{font-size:19px;max-width:25em}
+#video .in,#tu .in{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+.vids{display:grid;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.v{-webkit-appearance:none;appearance:none;background:none!important;border:0;padding:0;margin:0;transform:none;text-align:left;font:400 17px/1.55 "Titillium Web","Segoe UI",sans-serif;color:#fff;display:block;width:100%}.v h3{margin:12px 0 8px}.v small,.v u{display:block}.v u{margin-top:8px}
+.v span.c{position:relative;display:block;overflow:hidden;height:0;padding-top:133.33%}.v img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}.v:hover img{transform:scale(1.04)}
+.v u{color:var(--yel);font-weight:700;text-underline-offset:4px}.v small{font-size:16px;color:var(--soft);line-height:1.4}
+#tu{background:var(--red)}#tu p{color:#fff}
+.tabs{display:flex;flex-wrap:wrap;margin:-5px}.tabs button{margin:5px;background:#0c0c13;font-size:16px;padding:14px 18px}.tabs button[aria-pressed=true]{background:#fff;color:#0c0c13}
+.quiz{background:#0c0c13;padding:20px;padding:clamp(20px,4vw,44px);display:grid;gap:26px;min-height:430px;align-content:start}
+.q{font-size:23px;font-size:clamp(23px,3vw,32px);font-weight:900;line-height:1.15;max-width:28em}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;padding:0 10px}
+.opts button{background:var(--c);color:var(--t,#fff);justify-content:flex-start;text-align:left;min-height:96px;font-size:20px;line-height:1.1}.opts b{margin-right:16px;font-size:58px;line-height:1}.opts button:hover{filter:brightness(1.1)}
+.opts button[aria-pressed=false].off{opacity:.45}.opts button[aria-pressed=true]{outline:4px solid #fff}
+.ans{display:grid;gap:18px}.ans b.k{font-size:26px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5em;gap:12px;align-items:center;font-weight:600;line-height:1.25}.row div{height:30px;background:#ffffff1f;position:relative}.row div i{position:absolute;top:0;bottom:0;background:var(--grn)}.row div i.n{background:#8390b5}.row div::after{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;background:#fff}.row strong{text-align:right;font-size:20px;font-weight:900}
+.note{font-size:15px;color:var(--soft)!important}
+#ot{background:var(--ice);color:#0c0c13}#ot .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:30px;gap:clamp(30px,6vw,80px);align-items:center}
+#ot .l{display:grid;gap:18px;justify-items:start}#ot .note{color:#4a4e5e!important}
+.lab{display:grid;gap:22px}.spd{font-size:64px;font-size:clamp(64px,11vw,120px);font-weight:900;line-height:.9;font-variant-numeric:tabular-nums}.spd small{font-size:24px}
+.bar{display:grid;gap:6px;font-weight:700}.bar div{height:64px;background:#cfd4e2}.bar i{display:flex;align-items:center;height:100%;padding-left:16px;color:#fff;font:900 26px/1 "Titillium Web",sans-serif;white-space:nowrap}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:linear-gradient(#0c0c13,#0c0c13) center/100% 6px no-repeat;margin:0;cursor:grab}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:44px;background:var(--red);border:0;transform:skewX(-10deg)}input::-moz-range-thumb{width:30px;height:44px;background:var(--red);border:0;border-radius:0}
+.ends{display:flex;justify-content:space-between;font-size:15px;margin-top:-16px}
+footer{padding:44px max(5vw,16px) 56px;background:#0c0c13}footer .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}footer img{height:64px;margin:12px 36px 12px -12px}footer p{font-size:15px;color:var(--soft);max-width:54ch}#soc{display:flex;font-weight:700}#soc a{margin-right:20px}#soc:empty{display:none}
+#dlg{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:20;background:#000;background:rgba(0,0,0,.88);align-items:center;justify-content:center}#dlg.on{display:flex}
+.box{position:relative;width:94vw;max-width:48vh}.box div{position:relative;height:0;padding-top:177.78%;background:#000}.box video{position:absolute;top:0;left:0;width:100%;height:100%}
+#x{position:absolute;top:10px;right:14px;z-index:1;min-height:44px;padding:12px 16px;font-size:16px}
+@media(max-width:860px){.hero{background-position:88% 62%}.hero p{max-width:15em}.vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}#ot .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){header img{height:34px}nav{font-size:16px}nav a{margin-left:14px}.hero{align-items:flex-start;min-height:640px;padding-top:36px;background-image:url(img/hero-m.jpg);background-position:35% 100%}.hero::before{background:linear-gradient(#0c0c13 0,#0c0c13cc 38%,#0c0c1300 62%)}.tabs{margin:-4px 1px}.tabs button{margin:4px;padding:14px 13px}.row{grid-template-columns:minmax(0,1fr) auto}.row div{grid-column:1/-1;grid-row:2}.v h3{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="in"><a href="#top" aria-label="F1Graphic, inizio pagina"><img src="img/logo.svg" alt="F1Graphic" width="219" height="42"></a><nav><a href="#video">Video</a><a href="#tu">Quiz</a><a href="#ot">Overtake</a></nav></div></header>
+<main id="top">
+<section class="hero band"><div class="in"><h1>La Formula&nbsp;1, spiegata in 40 secondi</h1><p>Regole e strategie in grafica 3D. Prima scegli tu, poi vedi com’è andata.</p><a class="btn" href="#video">Guarda i video</a></div></section>
+<section id="video" class="band"><div class="in"><h2>I video</h2><div class="vids" id="vids"></div></div></section>
+<section id="tu" class="band"><div class="in"><h2>Tu cosa fai?</h2><div class="tabs" id="tabs"></div><div class="quiz" id="quiz" aria-live="polite"></div></div></section>
+<section id="ot" class="band"><div class="in"><div class="l"><h2>Chi attacca ha più potenza</h2><p>Al punto di rilevamento sei a meno di un secondo da chi hai davanti? Si sblocca l’Overtake Mode: mezzo megajoule in più e potenza elettrica piena più a lungo.</p><p>Muovi il cursore: oltre i 290 km/h chi è davanti comincia a perdere potenza, tu no.</p><button id="b1" type="button">Guarda il video</button><p class="note">Regolamento tecnico FIA 2026, edizione di ottobre 2025, articolo C5.2.8. Le edizioni successive possono aver cambiato i valori.</p></div>
+<div class="lab"><div class="spd"><span id="sv">320</span> <small>km/h</small></div><div class="bar">Tu, con Overtake Mode<div><i id="ba" style="background:var(--red)"></i></div></div><div class="bar">Chi è davanti<div><i id="bb" style="background:#0c0c13"></i></div></div><input id="speed" type="range" min="250" max="337" value="320" aria-label="Velocità in km/h"><div class="ends"><span>250 km/h</span><span>337 km/h</span></div></div></div></section>
+</main>
+<footer><div class="in"><img src="img/logo.svg" alt="F1Graphic" width="334" height="64"><div id="soc"></div><p>Canale indipendente e non ufficiale. F1Graphic non è affiliato a Formula 1, alla FIA o alle squadre. F1 e Formula 1 sono marchi dei rispettivi proprietari.</p></div></footer>
+<div id="dlg" role="dialog" aria-modal="true" aria-label="Video"><div class="box"><button id="x" type="button">Chiudi</button><div><video id="pl" controls playsinline webkit-playsinline preload="none"></video></div></div></div>
+<script>
+{
+// Metti qui gli indirizzi dei profili: compaiono da soli a fondo pagina.
+const SOCIAL=[/* ['Instagram','https://...'],['TikTok','https://...'],['YouTube','https://...'] */];
+const $=i=>document.getElementById(i);
+const V=[['Overtake Mode','Il DRS non c’è più. Ecco come si sorpassa adesso.','40 s'],['Una batteria, due rettilinei','Sei in testa e hai energia per uno solo. Dove la usi?','44 s'],['Freni tardi o esci forte?','Stessa auto, stessa curva, due modi di farla.','40 s'],['Ti fermi o resti fuori?','L’undercut, e perché a volte non funziona.','41 s']];
+const R='#e10600',B='#3d6bf0';
+const Q=[
+{n:2,t:'Due rettilinei',q:'Sei in testa, con un rivale attaccato e due rettilinei di fila. La batteria a piena potenza dura 11 secondi. Dove la usi?',o:[['A','Tutta sul primo','#ffd21a','#0c0c13'],['B','Metà e metà','#ff8a1f','#0c0c13'],['C','Tutta sul secondo','#3dff8b','#0c0c13']],
+a:{A:['Resti davanti, ma per poco','Sul primo scappi. Sul secondo sei scarico e lui ti torna addosso.'],B:['Ti passa alla fine','Ti difendi a metà su tutti e due i rettilinei, e non basta.'],C:['È la scelta migliore','Sul primo ti passa subito. Sul secondo la batteria ce l’hai solo tu, e lo ripassi.']},
+h:'Il tuo vantaggio alla fine dei due rettilinei',m:.5,u:' s',d:2,r:[['A, tutta sul primo',.11],['B, metà e metà',-.44],['C, tutta sul secondo',.41]],f:'Da una nostra simulazione semplificata: auto identiche, 4 MJ a testa, senza ricarica.'},
+{n:3,t:'La curva',q:'Tornante, poi rettilineo. Stacchi all’ultimo o freni prima per tornare prima sul gas?',o:[['A','Freni tardi',R],['B','Esci forte',B]],
+a:{A:['Davanti in curva, dietro in rettilineo','In staccata voli davanti. Ma sei ancora in curva quando la B è già sul gas.'],B:['Passi, se il rettilineo è lungo','Stesso motore, usato prima. Se però subito dopo c’è un’altra curva, davanti resta la A.']},
+h:'Quanto è avanti la B rispetto alla A',m:15,u:' m',d:0,r:[['A fine curva',-9],['Dopo 50 metri',-3],['Dopo 1 chilometro',14]],f:'Da una nostra simulazione semplificata con auto identiche. Il sorpasso arriva dopo circa 75 metri.'},
+{n:4,t:'Il pit stop',q:'Sei secondo, a 1,5 secondi dal primo, con le gomme finite. Ti fermi subito o resti fuori più di lui?',o:[['A','Ti fermi subito',R],['B','Resti fuori',B]],
+a:{A:['Funziona, se trovi pista libera','Con le gomme nuove voli e lui ti esce dietro: è l’undercut. Nel traffico invece resti bloccato.'],B:['Funziona, se lui trova traffico','Lui si ferma prima e resta bloccato, tu esci davanti. Se trova pista libera, hai perso tempo.']},
+h:'Il tuo distacco dopo le soste',m:4,u:' s',d:1,r:[['A, pista libera',.6],['A, traffico',-3.4],['B, lui ha pista libera',-3.6],['B, lui trova traffico',.4]],f:'Esempio con tempi inventati, a parità di auto.'}];
+const dlg=$('dlg'),pl=$('pl');
+const rest=document.querySelectorAll('header,main,footer');let back=null;
+const play=n=>{back=document.activeElement;pl.poster='img/cover-'+n+'.jpg';pl.src='media/video-'+n+'.mp4';dlg.setAttribute('aria-label',V[n-1][0]);dlg.className='on';rest.forEach(e=>e.setAttribute('inert',''));$('x').focus();const p=pl.play();if(p&&p.catch)p.catch(()=>{});};
+const shut=()=>{if(!dlg.className)return;dlg.className='';rest.forEach(e=>e.removeAttribute('inert'));pl.pause();pl.removeAttribute('src');pl.load();if(back)back.focus();};
+$('x').onclick=shut;dlg.onclick=e=>{if(e.target===dlg)shut();};document.addEventListener('keydown',e=>{if(e.key==='Escape')shut();});
+$('vids').innerHTML=V.map((v,i)=>`<button class="v" type="button" data-v="${i+1}"><span class="c"><img src="img/cover-${i+1}.jpg" alt="" width="720" height="1280"></span><h3>${v[0]}</h3><small>${v[1]}</small><u>Guarda, ${v[2]}</u></button>`).join('');
+$('b1').dataset.v=1;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)play(+b.dataset.v);});
+let cur=0;const pick={};
+const num=(v,d,u)=>(v<0?'−':'+')+Math.abs(v).toFixed(d).replace('.',',')+u;
+const quiz=()=>{const q=Q[cur],p=pick[cur];
+ $('tabs').innerHTML=Q.map((x,i)=>`<button type="button" id="t${i}" data-t="${i}" aria-pressed="${i===cur}">${x.t}</button>`).join('');
+ $('quiz').innerHTML=`<div class="q">${q.q}</div><div class="opts">${q.o.map(o=>`<button type="button" id="o${o[0]}" data-o="${o[0]}" aria-pressed="${p===o[0]}" class="${p?'off':''}" style="--c:${o[2]};--t:${o[3]||'#fff'}"><b>${o[0]}</b>${o[1]}</button>`).join('')}</div>`+(p?`<div class="ans"><b class="k">${q.a[p][0]}</b><p>${q.a[p][1]}</p><strong>${q.h}</strong>${q.r.map(([l,v])=>{const w=Math.abs(v)/q.m*50;return `<div class="row"><span>${l}</span><div><i class="${v<0?'n':''}" style="left:${v<0?50-w:50}%;width:${w}%"></i></div><strong>${num(v,q.d,q.u)}</strong></div>`;}).join('')}<p class="note">${q.f}</p><div><button type="button" id="qv" data-v="${q.n}">Guarda il video</button></div></div>`:'<p>Scegli, poi ti facciamo vedere come va a finire.</p>');};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){cur=+b.dataset.t;quiz();$('t'+cur).focus();}};
+$('quiz').onclick=e=>{const b=e.target.closest('[data-o]');if(b){pick[cur]=b.dataset.o;quiz();$('o'+pick[cur]).focus({preventScroll:true});}};
+quiz();
+const sp=$('speed'),draw=()=>{const v=+sp.value,b=v<=290?350:1800-5*v;$('sv').textContent=v;$('ba').style.width='100%';$('ba').textContent='350 kW';$('bb').style.width=b/3.5+'%';$('bb').textContent=b+' kW';sp.setAttribute('aria-valuetext',`${v} km/h: tu 350 kW, chi è davanti ${b} kW`);};
+sp.oninput=draw;draw();
+$('soc').innerHTML=SOCIAL.map(s=>`<a href="${s[1]}">${s[0]}</a>`).join('');
+}
+</script></body></html>
