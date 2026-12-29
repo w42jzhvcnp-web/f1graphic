@@ -109,7 +109,7 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:11px 8px
 <section id="cal" class="band"><div class="in stack"><h2>Si riparte nel 2027</h2><div class="next" id="nx"></div><div class="pick" id="sb"><button type="button" id="so" aria-pressed="false">Solo le Sprint</button></div><ul class="races" id="ra"></ul><p class="note">24 gare e 10 weekend Sprint. Le date sono quelle della gara. La Turchia aspetta ancora l’omologazione della pista, quindi il calendario può cambiare.</p></div></section>
 <section id="glo" class="band"><div class="in stack"><h2>Le parole del box</h2><div class="glo" id="gl"></div></div></section>
 </main>
-<footer><div class="in"><img src="img/logo.svg" alt="F1Graphic" width="334" height="64"><div id="soc"></div><p>Canale indipendente e non ufficiale. F1Graphic non è affiliato a Formula 1, alla FIA o alle squadre. F1 e Formula 1 sono marchi dei rispettivi proprietari.</p></div></footer>
+<footer><div class="in"><img src="img/logo.svg" alt="F1Graphic" width="334" height="64"><div id="soc"></div><p>Canale indipendente e non ufficiale. F1Graphic non è affiliato a Formula 1, alla FIA o alle squadre. F1 e Formula 1 sono marchi dei rispettivi proprietari.</p><p>Contiamo le visite con un servizio esterno (Abacus), senza cookie.</p></div></footer>
 <div id="dlg" role="dialog" aria-modal="true" aria-label="Video"><div class="box"><button id="x" type="button">Chiudi</button><div><video id="pl" controls playsinline webkit-playsinline preload="none"></video></div></div></div>
 <script>
 {
@@ -226,4 +226,13 @@ $('so').onclick=()=>{$('so').setAttribute('aria-pressed',$('so').getAttribute('a
 /* ---------- glossario ---------- */
 $('gl').innerHTML=[['Undercut','Ti fermi prima del rivale e usi le gomme nuove per girare più forte mentre lui è ancora in pista. Quando si ferma, gli esci davanti.'],['Overcut','Il contrario: resti fuori più a lungo, con pista libera, e guadagni mentre l’altro scalda le gomme.'],['Carico aerodinamico','La forza con cui l’aria schiaccia l’auto a terra. Più ce n’è, più vai forte in curva.'],['Scia','Dietro un’auto l’aria oppone meno resistenza. In rettilineo ti risucchia, in curva invece perdi aderenza.'],['Pit stop','Il cambio gomme. Il record è di 1,80 secondi: McLaren, Qatar 2023.'],['Safety car','Un’auto di sicurezza che guida il gruppo piano dopo un incidente. Annulla i distacchi, e fermarsi costa meno tempo.'],['Virtual safety car','Tutti devono restare sopra un tempo minimo, ognuno al suo posto. I distacchi restano quasi uguali.'],['Parco chiuso','Dalle qualifiche in poi l’assetto è quasi del tutto bloccato: l’auto non si può più modificare liberamente.'],['Graining','La gomma si strappa e forma piccoli riccioli sulla superficie. Scivoli finché non si pulisce.'],['Boost','Il pulsante che dà più energia elettrica, per attaccare o per difendersi.'],['Super clipping','Il motore elettrico ricarica la batteria anche a gas spalancato. L’auto rallenta in fondo al rettilineo.'],['Pole position','Il primo posto in griglia. La prende chi fa il miglior tempo in qualifica.']].map(g=>`<details><summary>${g[0]}</summary><p>${g[1]}</p></details>`).join('');
 }
+</script><script>
+/* Contatore visite: nessun cookie, nessun dato salvato sul dispositivo. Un numero al giorno, uno totale e uno per provenienza. */
+(function(){try{
+if(!/(^|\.)f1graphic\.it$/.test(location.hostname)||navigator.webdriver)return;
+var d=new Date(),day;
+try{var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d).forEach(function(x){p[x.type]=x.value;});day=p.year+'-'+p.month+'-'+p.day;}catch(e){day=d.toISOString().slice(0,10);}
+var r=(document.referrer+' '+navigator.userAgent).toLowerCase(),src=/instagram/.test(r)?'instagram':/facebook|fban|fbav|fb\.me/.test(r)?'facebook':/tiktok|musical_ly|bytedance/.test(r)?'tiktok':/youtu/.test(r)?'youtube':/google\.|bing\.|duckduckgo/.test(document.referrer.toLowerCase())?'ricerca':'altro';
+['totale',day,day+'-'+src].forEach(function(k){(new Image()).src='https://abacus.jasoncameron.dev/hit/f1graphic-sito/'+k+'?t='+d.getTime();});
+}catch(e){}})();
 </script></body></html>
